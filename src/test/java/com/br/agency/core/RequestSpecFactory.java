@@ -16,4 +16,15 @@ public class RequestSpecFactory {
                 .log(LogDetail.METHOD)
                 .build();
     }
+
+    public static RequestSpecification jsonWithAuth(String bearerToken) {
+        return new RequestSpecBuilder()
+                .setBaseUri(Config.baseUrl())
+                .setContentType(ContentType.JSON)
+                .setAccept(ContentType.JSON)
+                .addHeader("Authorization", "Bearer " + bearerToken)
+                .setRelaxedHTTPSValidation()
+                .log(LogDetail.URI).log(LogDetail.METHOD)
+                .build();
+    }
 }

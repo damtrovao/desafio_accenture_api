@@ -14,7 +14,6 @@ public class ApiHooks {
 
     @After
     public void afterScenario(Scenario scenario) {
-        // poderia anexar logs/response em caso de falha
         CTX.remove();
     }
 

@@ -7,8 +7,15 @@ public class ConfigLoader {
     private static final Properties PROPS = new Properties();
 
     static {
-        String env = System.getProperty("test.env", System.getenv().getOrDefault("TEST_ENV", "local"));
+        String env = System.getProperty("test.env");
+        if (env == null || env.isBlank()) {
+            env = System.getenv("TEST_ENV");
+        }
+        if (env == null || env.isBlank()) {
+            env = "local";
+        }
         String path = String.format("/config/%s.properties", env);
+
         try (InputStream is = ConfigLoader.class.getResourceAsStream(path)) {
             if (is == null) throw new IllegalStateException("Arquivo de config não encontrado: " + path);
             PROPS.load(is);
